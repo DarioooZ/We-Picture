@@ -1,0 +1,185 @@
+import type { CityEntry, PhotoItem } from '../types'
+import { provincePresets } from './provincePresets'
+
+function buildPhotos(folder: string, files: string[]): PhotoItem[] {
+  return files.map((fileName, index) => ({
+    id: `${folder}-${index + 1}`,
+    title: `${folder} ${index + 1}`,
+    src: `/photos/${folder}/${fileName}`,
+  }))
+}
+
+function buildCity(
+  id: string,
+  name: string,
+  provinceId: string,
+  photoFolder: string,
+  files: string[],
+): CityEntry {
+  const province = provincePresets.find((item) => item.id === provinceId)
+
+  if (!province) {
+    throw new Error(`Unknown province preset: ${provinceId}`)
+  }
+
+  return {
+    id,
+    name,
+    provinceId,
+    region: province.name,
+    x: province.x,
+    y: province.y + 6,
+    photos: buildPhotos(photoFolder, files),
+  }
+}
+
+export const initialCities: CityEntry[] = [
+  buildCity('beijing', '北京', 'beijing', '北京', [
+    '052c13e2633f5d88b1296669c29e066f.jpg',
+    '13b95a8e7385be6c2070796b7473b1cc.jpg',
+    '34ce3cca8e0371dfee681a2e65e935ed.jpg',
+    '44d74343b25384d48e13335e94ad12af.jpg',
+    '78e3f48ee76581e1466ad757764bc99f.jpg',
+    'b3472201907c570a20c659f452d12718.jpg',
+    'b47bf0186841d3203a85d3f58e1ad829.jpg',
+    'bac1e4aba426f8957e349d3c2228420f.jpg',
+    'd6b8bb8971189175800bde57cead02d0.jpg',
+    'e50908e1dc9284fddaaaf270c485e7a9.jpg',
+    'e5b51bdc580ab19766fc3a936e726042.jpg',
+    'f10910c40e261df36c74eff996887df4.jpg',
+  ]),
+  buildCity('tianjin', '天津', 'tianjin', '天津', [
+    '44802359ab2f7cac117b3b7046f5f868.jpg',
+    '5c05c7fb4e053a859fd44307a7f7853b.jpg',
+    '69c944d31d6a755b695764c8024a6b09.jpg',
+    '6bb21240c738eab5f880b55a07646fdb.jpg',
+    '84672f8b4819a285a0a865c08d3fc6d7.jpg',
+    '9c42440ea8c86c70f78379428751f605.jpg',
+    'a71a00bd8fc9537efffd0351c7d2cd99.jpg',
+    'ad656b4d0f80102b38798b2c09de8bff.jpg',
+    'cde5cdbed0f273ba36c3bb9ed6d5c5c6.jpg',
+  ]),
+  buildCity('shanghai-1', '上海 1', 'shanghai', '上海1', [
+    '09de36a70669f9c4d7be85dbfc72eb6f.jpg',
+    '388bfe027cec6967496c61ac73a4a0.jpeg',
+    '803ee84e52cd8d456f3c266a24c3e20e.jpg',
+    'ce703185ae05a15c8c6291ee3818aa.jpeg',
+    'e749d948706ae2051ea9506224423f.jpeg',
+    'ed49ea636de82c4903e9ac20ab473d.jpeg',
+  ]),
+  buildCity('shanghai-2', '上海 2', 'shanghai', '上海2', [
+    '171a87985d179e49586b6dccc446c649.jpg',
+    '4943b2b472750b44cc95f3faf33d64d4.jpg',
+    '6b327eda5d78762a5744891afe9e7b66.jpg',
+    '7f8e72f57510aa2bf8359e32d772af2e.jpg',
+    '843cc401fcdbc9efbc2ad3c574c4d3e1.jpg',
+    '8b8b4d3af4990fa4f12763ce7f7b6ca9.jpg',
+    '9c6b30978085013c262d78b5dc74530e.jpg',
+    'ceadfae5eb4a4ef0ecea6288c878efce.jpg',
+  ]),
+  buildCity('nanjing', '南京', 'jiangsu', '南京', [
+    '1ba4235fda4eb1d42908aac07a908e67.jpg',
+    '1cb82becba4779b2216492e0a62118e5.jpg',
+    '229aaf5eb6322e09d672923ed1722964.jpg',
+    '2795b3a9de368637182b1fb8cf66612f.jpg',
+    '2d06a87c6924a47d87a3c54daa925d21.jpg',
+    '6d5c01610cd99433c18eb06dac183169.jpg',
+    '7306c30c55a57edc0a5005bdaebd7502.jpg',
+    '83f468aa6fc20962d5cd5e661dbe3aa7.jpg',
+    '94d49ad6420415af4e404c445d65c63e.jpg',
+    '978d97a130c9f6be6ad745dbaf19440f.jpg',
+    '98d2164752563460dbc6258a29d2d7aa.jpg',
+    'ad6a51c972b20a3346a45a8a8a5c5f4c.jpg',
+    'c28f91f1c4afb3150e507ac02f5e1b8e.jpg',
+    'c7663e32d53dd99ee6087685a2b4583a.jpg',
+    'c8878f2d05e143cfd63163b1b4806743.jpg',
+    'e285593478d613ad1dce4a053c6cb5c6.jpg',
+    'e83a6a7fe4354facce96de26883c12cb.jpg',
+    'f91933f696aad22f658691f49de3e12e.jpg',
+  ]),
+  buildCity('nanchang', '南昌', 'jiangxi', '南昌', [
+    '217929666df4136ffab8f3b629b023fa.jpg',
+    '2b677e5bf7e754cd41404000388705ec.jpg',
+    '59bceccb8c6fd2ad6e724ee45b57bc08.jpg',
+    '9ea6e2c8f102723430eac2b3a6c7a83f.jpg',
+    'a37b8f43cce37246a8afd2845c0d0da3.jpg',
+    'bd75ae2fc01763a416dc19e5d7e5c4d2.jpg',
+  ]),
+  buildCity('qingdao', '青岛', 'shandong', '青岛', [
+    '52032a7636446562c9e13ba5e1618181.jpg',
+    '6418efe7c7317dcdeb5944ddf6be9b39.jpg',
+  ]),
+  buildCity('qingdao-2', '青岛 2', 'shandong', '青岛2', [
+    '0d23381993d3608f98126b29a513cd60.jpg',
+    '1670dab19719ad40adced64a0525a2c3.jpg',
+    '7f30af0bec4b75a5b9a6f7ee32a3b01f.jpg',
+    'aea4295c097699559338a5e16f0f1922.jpg',
+  ]),
+  buildCity('sichuan', '四川', 'sichuan', '四川', [
+    '781d822e4a71b6e1f48a05118d544baa.jpg',
+    '811bb725fbb2b3e48af88ace4d942f30.jpg',
+    'b678a3ae44ead703ff5e0db3b09c44.jpeg',
+    'c8a5d925923b9f351ddb2ab44bcfb7.jpeg',
+    'ed41627415a1fb517f4d80c9eca137d6.jpg',
+    'fd6230705861761e62338d4ab1039e.jpeg',
+  ]),
+  buildCity('guizhou', '贵州', 'guizhou', '贵州', [
+    '26ea995625039d3a256e4d57ce869f6b.jpg',
+    '2f59c010b4d41d0dc650788d15679935.jpg',
+    '31d19e0299b74c72d77ce482821fb519.jpg',
+    '4555c57ada4c6ab23e549ac229b5d68e.jpg',
+    '7656cb9031565b7f6c95c5e3b5556537.jpg',
+    '85f34d2bc1a4edff32c98078d7778cf0.jpg',
+    '87fb28ce21e7b2b02133e2f0e3611e62.jpg',
+    'a401dc91ede41c96798398ee8b7d1d64.jpg',
+    'a49a50a4d997e7021ea69c10a2e4dece.jpg',
+    'c75e436356348afb39b32eb0a7b99121.jpg',
+    'e3435c2d716ce531138a98948b3ff5de.jpg',
+    'f7c0c36f620c45fae2e88c983b3146da.jpg',
+  ]),
+  buildCity('changsha', '长沙', 'hunan', '长沙', [
+    '21297788133342d9f2078868e1f443.jpeg',
+    'ea85e93d0a3ccf00d3b07ad4562505.jpeg',
+  ]),
+  buildCity('hong-kong', '香港', 'hong-kong', '香港', [
+    '0c78d68a79e97648a3ea6b391788154a.jpg',
+    '20cfff99c248bfd3b8791ccfff9c2850.jpg',
+    '30369ec3c3dc0dffdafc6b712fba8ad4.jpg',
+    'a24f9c4bd8fbd9a4f707ac79b8ee84a6.jpg',
+  ]),
+  buildCity('hong-kong-2', '香港 2', 'hong-kong', '香港2', [
+    '0101a2706b68a29797c5b75aa69ea284.jpg',
+    '019fd5ab8e726bab3298e51e47a3bf73.jpg',
+    '025106c4351b76294fa8c6d7dd2a3354.jpg',
+    '0d12db926504bd1ab8d907e099bd5478.jpg',
+    '29c6d797ca1d31113ddb6f5e0bca8718.jpg',
+    '2dc69d68b327e7419b0163e14d257418.jpg',
+    '3b785de2f3a86e729bda49f030663a23.jpg',
+    '54679ce75d2423bdc97aa8eda185b56a.jpg',
+    '58d8df28b17cd266566d11af96ada504.jpg',
+    '5d19825bc48de6c0edc4ca9eddb9f7ce.jpg',
+    '66fe13fff96601851f1630d323de23d2.jpg',
+    '6ba054dd21b20129e0264999e7d2e942.jpg',
+    '72d166d52551fc4a6f4653c5e5d8363d.jpg',
+    '7abe3773d9fa255369ecf78354fbe6a1.jpg',
+    '886e170b6ef0aaf4154debf200055a2c.jpg',
+    '90410790acdf579ae92e15c8c37be5c3.jpg',
+    '9e8f538dae5d7974398b01aecfb9e051.jpg',
+    'a5d46ff1c2c210bf46191b523f55b4a1.jpg',
+    'aa2cee743936d2aaff7ddffb4bb7930e.jpg',
+    'c73c8261e3f6a957f2b6455a99565e27.jpg',
+    'cb54a755bddab3b5e0ee51b96ec237d3.jpg',
+    'e0fc7e7c9ab507831df622594c72f0c2.jpg',
+    'f56f2f03f07e6335a193ed4773c88beb.jpg',
+  ]),
+  buildCity('macau', '澳门', 'macau', '澳门', [
+    '1557a444335a6afc20ad26af36c0ff84.jpg',
+    '2a1ee2a87780c2dbffc11fd0ac53cd46.jpg',
+    '3d463438fe8e0df5b309fae862c9af35.jpg',
+    '3e50bf750efb061f94aa7f262905fb23.jpg',
+    '7ba9a5e9b9c77ee3a6a8057f99eb15e9.jpg',
+    'a84d8ea5b005ac59e772172e50db3a1e.jpg',
+    'ba64f189dd8a81a7dd974732bea313cc.jpg',
+    'bc23a9fd71d7be25c04ae010d311e7f3.jpg',
+  ]),
+]
