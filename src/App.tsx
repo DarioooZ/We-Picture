@@ -168,7 +168,7 @@ function App() {
   }, [activeCity, hoveredNodeKey])
 
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    if (isMapPinned) {
+    if (isMapPinned || event.pointerType === 'touch') {
       return
     }
 
